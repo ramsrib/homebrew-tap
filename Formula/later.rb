@@ -1,7 +1,7 @@
 class Later < Formula
   desc "Leave a reminder for a future Claude Code or Codex session in this project"
   homepage "https://github.com/ramsrib/later"
-  version "0.1.5"
+  version "0.1.6"
   license "MIT"
 
   livecheck do
@@ -12,22 +12,22 @@ class Later < Formula
   on_macos do
     on_arm do
       url "https://github.com/ramsrib/later/releases/download/v#{version}/later_#{version}_darwin_arm64.tar.gz"
-      sha256 "a204c13b86862dcb66af04a0a60f6e6b37c6de9bc811954033cba6f34c3f47c7"
+      sha256 "80a71213aff3d1f446d59e4ec66e76dcaaf21f486619cc339ff30e49bbdaf3c5"
     end
     on_intel do
       url "https://github.com/ramsrib/later/releases/download/v#{version}/later_#{version}_darwin_amd64.tar.gz"
-      sha256 "b04b862108de5d424147cf38acdde9648b332382aa872e65ac693aca86da66b7"
+      sha256 "75327b825cde3f9709300b10ec7fe969a3f748d2b18299c69059a90db61b0f45"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/ramsrib/later/releases/download/v#{version}/later_#{version}_linux_arm64.tar.gz"
-      sha256 "2b8dfa1dba1632c87a89fc022bcd6611c57a42847691f4f014af903022b139bb"
+      sha256 "7c85b37ba82641c7dffe25468d735332be482747c435b9c188005dfef3a6c164"
     end
     on_intel do
       url "https://github.com/ramsrib/later/releases/download/v#{version}/later_#{version}_linux_amd64.tar.gz"
-      sha256 "4c91b7d7765b70464a23be3d4e827318be86bfd21a6df0cad61a54b03199519a"
+      sha256 "9c29c9ce746d8c5fda3b1791b93d9234c75ea48eea67109b325fc1026344b20b"
     end
   end
 
