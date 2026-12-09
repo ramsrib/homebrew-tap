@@ -1,10 +1,10 @@
 cask "temple" do
-  version "0.19.2"
-  sha256 "a0d7ec0194a40c6f54bcce34e8119618bea0e0562b386a9f44a29d334e3e267b"
+  version "0.20.0"
+  sha256 "f5b3b8fae5cd004ae73421f441d91ada2340518196317ddaebdd9b9dcbd8fb44"
 
   url "https://github.com/ramsrib/temple/releases/download/v#{version}/Temple-v#{version}-arm64.dmg"
   name "Temple"
-  desc "IDE for your Claude Code and Codex agents"
+  desc "Native app for Claude Code, Codex, and Antigravity sessions"
   homepage "https://github.com/ramsrib/temple"
 
   livecheck do
