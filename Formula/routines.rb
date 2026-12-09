@@ -1,7 +1,7 @@
 class Routines < Formula
   desc "Presence-gated job scheduler - jobs fire when you're active, not on a wall clock"
   homepage "https://github.com/ramsrib/routines"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   livecheck do
@@ -12,22 +12,22 @@ class Routines < Formula
   on_macos do
     on_arm do
       url "https://github.com/ramsrib/routines/releases/download/v#{version}/routines_#{version}_darwin_arm64.tar.gz"
-      sha256 "eacfa3c04bdabe0394c3b9f0fd2c14385c77e2124afab4a8de6fdae519245fe0"
+      sha256 "9ecd9e21ec9c9f037dbb294274637a4cc09e633ba5720b7e10b3ce58d2cba77a"
     end
     on_intel do
       url "https://github.com/ramsrib/routines/releases/download/v#{version}/routines_#{version}_darwin_amd64.tar.gz"
-      sha256 "3e57a783ed94afc61115034b198afbf2903baedb0e3ac830d47a53f1fd695ab7"
+      sha256 "af0b414e9dd95cbe6516a130174e619808dcc9ac928ec16eef700f65012af2d8"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/ramsrib/routines/releases/download/v#{version}/routines_#{version}_linux_arm64.tar.gz"
-      sha256 "d6708eb02cd6f9199f7f59f93c9ee71ffa775c0f6ab6b96911b973a65f551bf0"
+      sha256 "bc1bd4c7ff6a445916f9258048368679db67b0a3595041c3bcde6d877d095d9f"
     end
     on_intel do
       url "https://github.com/ramsrib/routines/releases/download/v#{version}/routines_#{version}_linux_amd64.tar.gz"
-      sha256 "4df60cee3a85597cd3f95c702416ab3dfba1a08400185f4a9d1f10385ecd14ad"
+      sha256 "fc9bfd49c86cb9dd074917d44f57a8ca3d1164c49f0b85e8468307253e5681b2"
     end
   end
 
