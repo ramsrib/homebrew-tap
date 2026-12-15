@@ -1,6 +1,6 @@
 cask "abra" do
-  version "0.2.9"
-  sha256 "6557d46aabe0cd2f77297881566020ea3924815011762513737456eb02935e33"
+  version "0.3.0"
+  sha256 "adc070e259fddeea6db19d83b8715c048fe39ee1cfe1cc8ec62fc5990591fc60"
 
   url "https://github.com/ramsrib/abra/releases/download/v#{version}/Abra-#{version}-darwin-arm64.zip"
   name "abra"
@@ -10,7 +10,7 @@ cask "abra" do
   depends_on arch: :arm64
   depends_on formula: "ffmpeg"
   depends_on formula: "uv"
-  depends_on macos: :ventura
+  depends_on macos: :sonoma
 
   app "Abra.app"
 
@@ -56,7 +56,7 @@ cask "abra" do
   zap trash: "~/.abra"
 
   caveats <<~EOS
-    First launch downloads the speech model (~700MB) — the menu bar icon
+    First launch downloads the speech model (~2.3GB) — the menu bar icon
     shows an hourglass while it loads.
 
     The engine lives in ~/.abra/engine, pinned to this release's tag and
