@@ -1,6 +1,6 @@
 cask "abra" do
-  version "0.3.1"
-  sha256 "052df89c7000461b4f5da2497a7cc22702762e9ee7b6eaefe57db0b0c0e33aee"
+  version "0.3.2"
+  sha256 "fa9f86579430af8aa63602bbc3c87136a498f4c929be46a39a71475e3e107c34"
 
   url "https://github.com/ramsrib/abra/releases/download/v#{version}/Abra-#{version}-darwin-arm64.zip"
   name "abra"
