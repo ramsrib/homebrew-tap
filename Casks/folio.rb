@@ -1,6 +1,6 @@
 cask "folio" do
-  version "0.5.1"
-  sha256 "a19b54de2853fabc87d06d4a2c81b43a57d978a1e1516050e14350752359a741"
+  version "0.6.0"
+  sha256 "ff99c29bae2732abf1552a8547b4045641a61182c2726df3cff5df25d924b2c4"
 
   url "https://github.com/ramsrib/folio/releases/download/v#{version}/Folio-v#{version}-arm64.dmg"
   name "Folio"
@@ -13,7 +13,7 @@ cask "folio" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: :tahoe
+  depends_on macos: :golden_gate
 
   app "Folio.app"
 
