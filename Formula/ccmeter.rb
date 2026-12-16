@@ -1,8 +1,8 @@
 class Ccmeter < Formula
   desc "Subscription usage, context-window and spend-attribution tools for Claude Code, Codex and Gemini"
   homepage "https://github.com/ramsrib/ccmeter"
-  url "https://github.com/ramsrib/ccmeter/archive/refs/tags/v0.2.20.tar.gz"
-  sha256 "2bc9c1202fa1229240a450dc7a8e9588de010a5cc27d5aced3c47e0556eb8496"
+  url "https://github.com/ramsrib/ccmeter/archive/refs/tags/v0.2.21.tar.gz"
+  sha256 "1c96fbe71f76cf66c66caf86466b6369ab8de0531808b6542e018873fcaffea5"
   license "MIT"
   head "https://github.com/ramsrib/ccmeter.git", branch: "main"
 
@@ -23,8 +23,9 @@ class Ccmeter < Formula
 
   def caveats
     <<~EOS
-      ccmeter reads your Claude Code OAuth token from the macOS Keychain, so the
-      first run may prompt for Keychain access. Each run appends its readings to
+      ccmeter asks Claude Code, Codex and agy for their own usage first. Its
+      fallback for Claude reads the Claude Code OAuth token from the macOS
+      Keychain, which may prompt for access once. Each run appends its readings to
       ~/.local/state/ccmeter/history.jsonl (CCMETER_NO_HISTORY=1 turns it off),
       which ccburn reads. ctxmeter and ccburn need no credentials. Gemini usage
       shows only where the Antigravity CLI (agy) is installed and logged in.
