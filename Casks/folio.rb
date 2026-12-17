@@ -1,6 +1,6 @@
 cask "folio" do
-  version "0.6.0"
-  sha256 "ff99c29bae2732abf1552a8547b4045641a61182c2726df3cff5df25d924b2c4"
+  version "0.7.0"
+  sha256 "e8bb7581faf1c3b1da98008a8f430f1bdeba0029abb2704d4206d01cbf9ca08d"
 
   url "https://github.com/ramsrib/folio/releases/download/v#{version}/Folio-v#{version}-arm64.dmg"
   name "Folio"
