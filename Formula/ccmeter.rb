@@ -1,8 +1,8 @@
 class Ccmeter < Formula
   desc "Subscription usage, context-window and spend-attribution tools for Claude Code, Codex and Gemini"
   homepage "https://github.com/ramsrib/ccmeter"
-  url "https://github.com/ramsrib/ccmeter/archive/refs/tags/v0.2.21.tar.gz"
-  sha256 "1c96fbe71f76cf66c66caf86466b6369ab8de0531808b6542e018873fcaffea5"
+  url "https://github.com/ramsrib/ccmeter/archive/refs/tags/v0.2.22.tar.gz"
+  sha256 "ec7f8c87e78185f258c1c1c1e8fb45bdfbdfa74660060000d881247612118e47"
   license "MIT"
   head "https://github.com/ramsrib/ccmeter.git", branch: "main"
 
