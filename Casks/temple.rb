@@ -1,6 +1,6 @@
 cask "temple" do
-  version "0.20.4"
-  sha256 "794b64c485fdee0e39b90d49f5410b921d576d53f5bf8acc49b954301c24822b"
+  version "0.21.0"
+  sha256 "d324f78bbd0d660bc8eccec0d962c8f0757a878097be02314687f857260d9772"
 
   url "https://github.com/ramsrib/temple/releases/download/v#{version}/Temple-v#{version}-arm64.dmg"
   name "Temple"
