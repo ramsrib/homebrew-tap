@@ -12,6 +12,8 @@ Then install what you want:
 
 ```sh
 brew install --cask temple        # session manager for Claude Code / Codex
+brew install --cask abra          # local push-to-talk dictation
+brew install --cask tape          # local-first, bot-free meeting recorder
 brew install --cask tarp          # plain, privacy-first terminal
 brew install --cask folio         # Markdown notes reader
 brew install --cask recall-app    # browse + read your agent sessions (pulls in recall)
@@ -40,6 +42,8 @@ brew upgrade recall
 | Cask | Description | Repo |
 |---|---|---|
 | `temple` | Session manager for Claude Code and Codex sessions — macOS, Apple Silicon | [ramsrib/temple](https://github.com/ramsrib/temple) |
+| `abra` | Local push-to-talk dictation on Apple Silicon — macOS 14+ | [ramsrib/abra](https://github.com/ramsrib/abra) |
+| `tape` | Local-first, bot-free meeting recorder — macOS 15+, Apple Silicon | [ramsrib/tape](https://github.com/ramsrib/tape) |
 | `tarp` | A plain, privacy-first terminal (a fork of Warp) — macOS, Apple Silicon | [ramsrib/tarp](https://github.com/ramsrib/tarp) |
 | `recall-app` | Browse, search, and read your Claude Code & Codex sessions — macOS 14+, Apple Silicon | [ramsrib/recall-app](https://github.com/ramsrib/recall-app) |
 | `folio` | Read-optimized, files-on-disk Markdown notes reader — macOS 26+, Apple Silicon | [ramsrib/folio](https://github.com/ramsrib/folio) |
