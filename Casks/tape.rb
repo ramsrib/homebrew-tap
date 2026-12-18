@@ -18,38 +18,35 @@ cask "tape" do
 
   # The engine is pinned to this release's tag, never a moving branch, so a
   # broken main can't affect installs or upgrades.
-  # Steps run sandboxed with HOME pointing at a throwaway directory, so the
-  # real home is spelled out, and uv is pointed at the real cache and Python
-  # installs (otherwise the venv would link a Python that is deleted).
+  # Steps run sandboxed with HOME pointing at a throwaway directory, so we
+  # resolve the user's real home and keep uv's cache and managed Python inside
+  # ~/.tape/ (a single writable root that works even on fresh macOS accounts).
   postflight_steps do
     if_path_exists ".tape/engine/pyproject.toml", base: :home do
       run "/bin/sh",
-          args:           ["-c",
-                           "cd /Users/{{user}}/.tape/engine && " \
-                           "(/usr/bin/git fetch --depth 1 origin tag v{{version}} && " \
-                           "/usr/bin/git checkout -q v{{version}} && " \
-                           "{{HOMEBREW_PREFIX}}/bin/uv sync --extra local) || true"],
-          env:            {
-            "UV_CACHE_DIR"          => "/Users/{{user}}/.cache/uv",
-            "UV_PYTHON_INSTALL_DIR" => "/Users/{{user}}/.local/share/uv/python",
-          },
-          print_stderr:   false,
-          writable_paths: [".tape", ".cache/uv", ".local/share/uv"],
+          args:           ["-ec",
+                           'H=$(/usr/bin/dscl . -read "/Users/{{user}}" NFSHomeDirectory 2>/dev/null | ' \
+                           'awk "{print \$2}"); H="${H:-/Users/{{user}}}"; ' \
+                           'export UV_CACHE_DIR="$H/.tape/uv-cache" UV_PYTHON_INSTALL_DIR="$H/.tape/uv-python"; ' \
+                           'cd "$H/.tape/engine" && ' \
+                           '/usr/bin/git fetch --depth 1 origin "refs/tags/v{{version}}:refs/tags/v{{version}}" && ' \
+                           '/usr/bin/git checkout -q --force "v{{version}}" && ' \
+                           "{{HOMEBREW_PREFIX}}/bin/uv sync --locked --python 3.12 --extra local"],
+          writable_paths: [".tape"],
           writable_base:  :home,
           network_access: true
     end
     unless_path_exists ".tape/engine/pyproject.toml", base: :home do
       run "/bin/sh",
-          args:           ["-c",
-                           "/usr/bin/git clone --depth 1 --branch v{{version}} " \
-                           "https://github.com/ramsrib/tape /Users/{{user}}/.tape/engine && " \
-                           "cd /Users/{{user}}/.tape/engine && {{HOMEBREW_PREFIX}}/bin/uv sync --extra local"],
-          env:            {
-            "UV_CACHE_DIR"          => "/Users/{{user}}/.cache/uv",
-            "UV_PYTHON_INSTALL_DIR" => "/Users/{{user}}/.local/share/uv/python",
-          },
-          print_stderr:   false,
-          writable_paths: [".tape", ".cache/uv", ".local/share/uv"],
+          args:           ["-ec",
+                           'H=$(/usr/bin/dscl . -read "/Users/{{user}}" NFSHomeDirectory 2>/dev/null | ' \
+                           'awk "{print \$2}"); H="${H:-/Users/{{user}}}"; ' \
+                           'export UV_CACHE_DIR="$H/.tape/uv-cache" UV_PYTHON_INSTALL_DIR="$H/.tape/uv-python"; ' \
+                           '/usr/bin/git clone --depth 1 --branch "v{{version}}" ' \
+                           'https://github.com/ramsrib/tape "$H/.tape/engine" && ' \
+                           'cd "$H/.tape/engine" && ' \
+                           "{{HOMEBREW_PREFIX}}/bin/uv sync --locked --python 3.12 --extra local"],
+          writable_paths: [".tape"],
           writable_base:  :home,
           network_access: true
     end
