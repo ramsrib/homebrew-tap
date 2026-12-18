@@ -1,7 +1,7 @@
 class Recall < Formula
   desc "Local-first hybrid search over Claude Code, Codex, and Antigravity sessions"
   homepage "https://github.com/ramsrib/recall-cli"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   # Ollama is deliberately NOT a depends_on. Most people run it as Ollama.app
@@ -12,22 +12,22 @@ class Recall < Formula
   on_macos do
     on_arm do
       url "https://github.com/ramsrib/recall-cli/releases/download/v#{version}/recall_#{version}_darwin_arm64.tar.gz"
-      sha256 "94d92c568744ad3d3413e62308ebacba73682ac3daec8b081b1631c9d160a252"
+      sha256 "c943ab17e760a13d8413994005afe3e502c16a6f3b467d6e967973d5cd22b15d"
     end
     on_intel do
       url "https://github.com/ramsrib/recall-cli/releases/download/v#{version}/recall_#{version}_darwin_amd64.tar.gz"
-      sha256 "1815a8f07bcd9e4d9a7e63dfe581ea7f1305d98308657087eca926360661d3c3"
+      sha256 "5f49c9822f14e68beadc0c040e2dd9f7d91abd1a55c48f2618484d402f11a147"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/ramsrib/recall-cli/releases/download/v#{version}/recall_#{version}_linux_arm64.tar.gz"
-      sha256 "c75832aa45d620d9788d52ec138ed6abef2cc2f0af17d94621e5f888bccc69f2"
+      sha256 "0023b4687ebf91ad16b3e1d14658c743c98a0c427ff13aa7d36ed77369bdce06"
     end
     on_intel do
       url "https://github.com/ramsrib/recall-cli/releases/download/v#{version}/recall_#{version}_linux_amd64.tar.gz"
-      sha256 "c7b70fe11b2d2d6b361dd05cc6ad6eea921ac7b71b5236e0184d4907f3eab027"
+      sha256 "08e38e36a89bda53abaf360737c363e5f1860a1ad5cb06a584dfdc7b217e565a"
     end
   end
 
