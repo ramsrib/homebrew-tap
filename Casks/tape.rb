@@ -1,6 +1,6 @@
 cask "tape" do
   version "0.1.0"
-  sha256 :no_check
+  sha256 "770f7be8cb95252327a996ffdcd38dc969a23130e55ada8a3a186311e07ff1db"
 
   url "https://github.com/ramsrib/tape/releases/download/v#{version}/Tape-#{version}-darwin-arm64.zip"
   name "tape"
